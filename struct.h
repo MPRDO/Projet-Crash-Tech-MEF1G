@@ -1,39 +1,74 @@
-#ifndef STRUCT_H
-#define STRUCT_H
+#ifndef STRUCTURES_H
+#define STRUCTURES_H
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 typedef struct {
-    int annee, collision, emplacement, type, gravite, genre, naissance, trajet;
+    int annee;
+    int collision;
     char id_vehicule[32];
+    int emplacement;
+    int type;
+    int gravite;
+    int genre;
+    int naissance;
+    int trajet;
 } Ligne;
 
 typedef struct {
-    int accidents, indemnes, morts, blesses_graves, blesses_legers;
+    int accidents;
+    int indemnes;
+    int morts;
+    int blesses_graves;
+    int blesses_legers;
 } StatAnnee;
 
 typedef struct Chainon {
     int age;
-    int conducteurs_hommes, conducteurs_femmes, conducteurs_inconnus;
-    int passagers_hommes, passagers_femmes, passagers_inconnus;
-    int pietons_hommes, pietons_femmes, pietons_inconnus;
-    struct Chainon *suivant;
+
+    int conducteurs_hommes;
+    int conducteurs_femmes;
+    int conducteurs_inconnus;
+
+    int passagers_hommes;
+    int passagers_femmes;
+    int passagers_inconnus;
+
+    int pietons_hommes;
+    int pietons_femmes;
+    int pietons_inconnus;
+
+    struct Chainon* suivant;
 } Chainon;
 
 typedef struct Victime {
-    int age, genre, gravite, type;
-    struct Victime *suivant;
+    int age;
+    int genre;
+    int gravite;
+    int type;
+
+    struct Victime* suivant;
 } Victime;
+
 typedef struct Vehicule {
     char identifiant[32];
     int trajet;
-    Victime *personnes;
-    struct Vehicule *suivant;
+
+    Victime* personnes;
+
+    struct Vehicule* suivant;
 } Vehicule;
+
 typedef struct Accident {
     long long cle;
     int hauteur;
-    struct Accident *gauche, *droite;
-    Vehicule *vehicules;
+
+    struct Accident* gauche;
+    struct Accident* droite;
+
+    Vehicule* vehicules;
 } Accident;
+
+#endif
