@@ -3,9 +3,9 @@
 
 #include "structures.h"
 
-void erreur(const char* message);
+void erreur(char* message);
 
-FILE* ouvrir(const char* nom);
+FILE* ouvrir(char* nom);
 
 int lire_ligne(FILE* fichier, Ligne* ligne);
 
@@ -13,6 +13,6 @@ int age_victime(Ligne ligne);
 
 long long cle_accident(int annee, int collision);
 
-int demander(const char* message, int* valeur);
+int demander(char* message, int* valeur);
 
 #endif
