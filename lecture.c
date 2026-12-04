@@ -1,11 +1,11 @@
 #include "lecture.h"
 
-void erreur(const char* message) {
+void erreur(char* message) {
     printf("Erreur : %s\n", message);
     exit(1);
 }
 
-FILE* ouvrir(const char* nom) {
+FILE* ouvrir(char* nom) {
 
     FILE* fichier = fopen(nom, "r");
     char entete[512];
@@ -79,7 +79,7 @@ long long cle_accident(int annee, int collision) {
     return annee * 100000000LL + collision;
 }
 
-int demander(const char* message, int* valeur) {
+int demander(char* message, int* valeur) {
 
     printf("%s", message);
 
