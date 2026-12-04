@@ -37,19 +37,3 @@ typedef struct Accident {
     struct Accident *gauche, *droite;
     Vehicule *vehicules;
 } Accident;
-
-void erreur(const char *message);
-FILE *ouvrir(const char *nom);
-int lire_ligne(FILE *fichier, Ligne *ligne);
-int age_victime(Ligne ligne);
-long long cle_accident(int annee, int collision);
-int demander(const char *message, int *valeur);
-
-void traitement_annee(FILE *fichier);
-void traitement_age(FILE *fichier);
-void traitement_accident(FILE *fichier);
-Accident *inserer(Accident *a, long long cle);
-Accident *rechercher(Accident *a, long long cle);
-void liberer(Accident *a);
-
-#endif
