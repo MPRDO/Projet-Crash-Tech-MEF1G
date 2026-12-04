@@ -3,7 +3,7 @@
 #include <string.h>
 #include "year.h"
 
-void lireFichier(const char *nom, YearStats tab[]) {
+void lireFichier(char *nom, YearStats tab[]) {
     FILE *f = fopen(nom, "r");
     if (f == NULL) {
         printf("Erreur ouverture du fichier\n");
@@ -13,7 +13,6 @@ void lireFichier(const char *nom, YearStats tab[]) {
     int annee, emplacement, type, gravite, genre, naissance, trajet;
     int ancienneAnnee = -1;
 
-    // Ignorer l'en-tete.
     fgets(ligne, sizeof ligne, f);
     while (fgets(ligne, sizeof ligne, f) != NULL) {
         if (sscanf(ligne, "%d;%d;%29[^;];%d;%d;%d;%d;%d;%d",
