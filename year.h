@@ -1,4 +1,8 @@
+#ifndef YEAR_H
+#define YEAR_H
 
-void lireFichier(const char *nom, YearStats tab[]);
-void afficher(YearStats tab[], int annee);
-void menu(YearStats tab[]);
+#include "structures.h"
+
+void traitement_annee(FILE* fichier);
+
+#endif
