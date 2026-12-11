@@ -1,107 +1,22 @@
-# Projet-Crash-Tech-MEF1G
+                                             READ ME
 
-# Crash Tech
-
-Crash Tech est un programme développé en langage C permettant
-d'analyser les données des accidents de la route survenus en
-France entre 2005 et 2024.
-
-Le programme utilise un fichier CSV contenant les informations
-relatives aux accidents, aux véhicules et aux personnes impliquées.
-
-Le projet est organisé en plusieurs fichiers afin de rendre
-le code plus clair et plus facile à maintenir.
-
----
-
-## Principe du programme
-
-Le programme permet de consulter différentes statistiques
-à partir des données du fichier CSV.
-
-Trois modes de traitement sont prévus :
-
-| Mode | Description | Structure utilisée |
-|---|---|---|
-| YEAR_DATA | Statistiques par année | Tableau statique |
-| AGE_DATA | Statistiques par âge | Liste chaînée |
-| CRASH_DATA | Recherche d'un accident | Arbre AVL |
-
----
-
-## Fonctionnement de YEAR_DATA
-
-Le programme commence par lire le fichier CSV et récupère
-les informations nécessaires au calcul des statistiques.
-
-Les données sont ensuite stockées dans un tableau de 20 cases,
-chaque case correspondant à une année entre 2005 et 2024.
-
-L'utilisateur choisit une année et peut consulter :
-
-- Le nombre total d'accidents.
-- Le nombre de personnes indemnes.
-- Le nombre de personnes décédées.
-- Le nombre de blessés graves.
-- Le nombre de blessés légers.
-
-L'utilisateur peut consulter plusieurs années sans relancer
-le programme. Pour quitter le programme, il suffit de saisir 0.
-
----
-
-## Fonctionnalités
-
-- Lecture d'un fichier CSV.
-- Stockage des statistiques dans un tableau.
-- Comptage des accidents et des personnes impliquées.
-- Consultation des statistiques par année.
-- Gestion des erreurs d'ouverture du fichier.
-- Vérification de l'année saisie.
-- Programme structuré en plusieurs fichiers.
-
----
-
-## Organisation du projet
-
-| Fichier | Description |
-|---|---|
-| main.c | Programme principal |
-| year.c | Fonctions du traitement YEAR_DATA |
-| year.h | Structures et prototypes |
-| Makefile | Compilation du programme |
-| exemple.csv | Fichier de test |
-
----
-
-## Compilation
-
-Pour compiler le programme, exécuter la commande suivante
-dans le terminal :
-
-```bash
-make
-```
-
-Si la compilation ne fonctionne pas correctement, supprimer
-les anciens fichiers générés avec :
-
-```bash
-make clean
-```
-
-Puis relancer la compilation avec :
-
-```bash
-make
-```
-
-Une fois la compilation terminée, lancer le programme avec :
-
-```bash
-./crashTech YEAR_DATA exemple.csv
-
-
-
-CE README N4EST PAS DEFINITIF IL évolue PROPORTIONNELLEMNT à NOTRE PROJET!!!!!
-
+notre projet est un outil d’analyses de données de differents accidents, s’etant deroulés entre 2005 et 2024, il etudie differentes statistiques, selon plusieurs parametre, notamment l’age, le nombre de victimes et plusieurs autres qui seront detaillées dans le programme
+Fonctionnement du code :
+ notre code va trier ces données d’accidents et permettre a l’utilisateur de choisir parmis 3 modes detaillés si dessous :
+-year data : il s’agit d’un tableau qui reprend toute les années etudiées par les fichiers, et donne des informations importantes concernant le programme( combien d’accident, le nombre de blessés, la severité des blessures).
+-age data : c’est une liste chainée represetant chaque age,et pour chaque age, il sera possible d’avoir des statistique sur ce dernier(ex :le genre)il pourra aussi choisir des filtres pour etayer sa recherche.
+-crash data : il prend la forme d’un AVL et contiens tout les accidents du fichier, l’utilisateur devra entrer l’année et l’id de l’accident,et le programme lui donnera les details de l’accident que sont donnés dans le fichier .
+Comment utiliser le makefile :
+Vous disposez de plusieurs fichiers et vous pouvez choisir entre 3 modes differents
+Il faut d’abord compiler avec la commande make
+Ensuite si vous choisissez :
+-year data
+Utilisez  : “  ./crashTech YEAR_DATA fichier.csv”
+-age data
+Utilisez :  “./crashTech AGE_DATA fichier.csv”
+-crash data
+Utilisez : “./crashTech CRASH_DATA fichier.csv”
+Avec fichier.csv etant le fichier dont vous voulez utiliser les données
+Pour supprimer l’executable et les fichiers.o
+Utilisez la commande « make clean »
+Et enfin pour quitter le programme entrez 0 dans le menu principal
