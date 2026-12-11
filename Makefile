@@ -1,4 +1,4 @@
-all : crashTech
+all : exe
 
 main.o : main.c structures.h lecture.h year.h age.h crash.h
 	gcc -o main.o -c main.c
@@ -15,9 +15,9 @@ age.o : age.c age.h lecture.h structures.h
 crash.o : crash.c crash.h lecture.h structures.h
 	gcc -o crash.o -c crash.c
 
-crashTech : main.o lecture.o year.o age.o crash.o
-	gcc *.o -o crashTech
+exe : main.o lecture.o year.o age.o crash.o
+	gcc *.o -o exe
 
 clean :
-	rm -f crashTech
+	rm -f exe
 	rm -f *.o
