@@ -135,7 +135,7 @@ void traitement_age(FILE* fichier) {
 
     while (demander("1: genres, 2: types, 0: quitter : ", &mode) == 1 && mode != 0) {
         if (mode != 1 && mode != 2) {
-            printf("Choix invalide\\n");
+            printf("Choix invalide\n");
             continue;
         }
 
@@ -148,7 +148,7 @@ void traitement_age(FILE* fichier) {
         }
 
         if (type < 0 || type > 3 || genre < 0 || genre > 3) {
-            printf("Filtre invalide\\n");
+            printf("Filtre invalide\n");
             continue;
         }
 
@@ -161,14 +161,14 @@ void traitement_age(FILE* fichier) {
         }
 
         if (total == 0) {
-            printf("Aucune donnee\\n");
+            printf("Aucune donnee\n");
             continue;
         }
 
         if (mode == 1) {
-            printf("Age | Hommes | Femmes | Inconnus\\n");
+            printf("Age | Hommes | Femmes | Inconnus\n");
         } else {
-            printf("Age | Conducteurs | Passagers | Pietons\\n");
+            printf("Age | Conducteurs | Passagers | Pietons\n");
         }
 
         c = tete;
@@ -189,7 +189,7 @@ void traitement_age(FILE* fichier) {
 
                     afficher_barre(n, total);
                 }
-                printf("\\n");
+                printf("\n");
             }
             c = c->suivant;
         }
