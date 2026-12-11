@@ -84,6 +84,7 @@ int demander(char* message, int* valeur) {
     printf("%s", message);
 
     if (scanf("%d", valeur) != 1) {
+        printf("erreur, année invalide\n");
         return 0;
     }
 
