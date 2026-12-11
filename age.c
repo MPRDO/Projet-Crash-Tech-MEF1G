@@ -1,308 +1,199 @@
-#include "crash.h"
+#include "age.h"
 #include "lecture.h"
 
-Accident* creer_accident(long long cle) {
-    Accident* nouveau = malloc(sizeof(Accident));
+Chainon* creer_age(int age) {
+    Chainon* nouveau = malloc(sizeof(Chainon));
     if (nouveau == NULL) {
         erreur("Memoire insuffisante");
     }
-    nouveau->cle = cle;
-    nouveau->hauteur = 1;
-    nouveau->gauche = NULL;
-    nouveau->droite = NULL;
-    nouveau->vehicules = NULL;
-    return nouveau;
-}
 
-int hauteur(Accident* a) {
-    if (a == NULL) {
-        return 0;
-    }
-    return a->hauteur;
-}
-
-void actualiser(Accident* a) {
-    int g = hauteur(a->gauche);
-    int d = hauteur(a->droite);
-    if (g > d) {
-        a->hauteur = g + 1;
-    } else {
-        a->hauteur = d + 1;
-    }
-}
-
-Accident* rotation_gauche(Accident* a) {
-    Accident* b = a->droite;
-    a->droite = b->gauche;
-    b->gauche = a;
-    actualiser(a);
-    actualiser(b);
-    return b;
-}
-
-Accident* rotation_droite(Accident* a) {
-    Accident* b = a->gauche;
-    a->gauche = b->droite;
-    b->droite = a;
-    actualiser(a);
-    actualiser(b);
-    return b;
-}
-
-Accident* double_rotation_gauche(Accident* a) {
-    a->droite = rotation_droite(a->droite);
-    return rotation_gauche(a);
-}
-
-Accident* double_rotation_droite(Accident* a) {
-    a->gauche = rotation_gauche(a->gauche);
-    return rotation_droite(a);
-}
-
-Accident* equilibrer(Accident* a) {
-    actualiser(a);
-    int e = hauteur(a->droite) - hauteur(a->gauche);
-
-    if (e > 1) {
-        if (hauteur(a->droite->gauche) > hauteur(a->droite->droite)) {
-            return double_rotation_gauche(a);
-        }
-        return rotation_gauche(a);
-    }
-
-    if (e < -1) {
-        if (hauteur(a->gauche->droite) > hauteur(a->gauche->gauche)) {
-            return double_rotation_droite(a);
-        }
-        return rotation_droite(a);
-    }
-    return a;
-}
-
-Accident* inserer(Accident* a, long long cle) {
-    if (a == NULL) {
-        return creer_accident(cle);
-    }
-    if (cle < a->cle) {
-        a->gauche = inserer(a->gauche, cle);
-    } else if (cle > a->cle) {
-        a->droite = inserer(a->droite, cle);
-    } else {
-        return a;
-    }
-    return equilibrer(a);
-}
-
-Accident* rechercher(Accident* a, long long cle) {
-    while (a != NULL && a->cle != cle) {
-        if (cle < a->cle) {
-            a = a->gauche;
-        } else {
-            a = a->droite;
-        }
-    }
-    return a;
-}
-
-Vehicule* creer_vehicule(Ligne ligne) {
-    Vehicule* nouveau = malloc(sizeof(Vehicule));
-    if (nouveau == NULL) {
-        erreur("Memoire insuffisante");
-    }
-    strcpy(nouveau->identifiant, ligne.id_vehicule);
-    nouveau->trajet = ligne.trajet;
-    nouveau->personnes = NULL;
+    nouveau->age = age;
+    nouveau->conducteurs_hommes = 0;
+    nouveau->conducteurs_femmes = 0;
+    nouveau->conducteurs_inconnus = 0;
+    nouveau->passagers_hommes = 0;
+    nouveau->passagers_femmes = 0;
+    nouveau->passagers_inconnus = 0;
+    nouveau->pietons_hommes = 0;
+    nouveau->pietons_femmes = 0;
+    nouveau->pietons_inconnus = 0;
     nouveau->suivant = NULL;
     return nouveau;
 }
 
-Vehicule* chercher_vehicule(Vehicule* tete, char identifiant[]) {
-    while (tete != NULL) {
-        if (strcmp(tete->identifiant, identifiant) == 0) {
-            return tete;
-        }
+Chainon* inserer_age(Chainon* tete, int age) {
+    if (tete == NULL || age < tete->age) {
+        Chainon* nouveau = creer_age(age);
+        nouveau->suivant = tete;
+        return nouveau;
+    }
+
+    if (age > tete->age) {
+        tete->suivant = inserer_age(tete->suivant, age);
+    }
+    return tete;
+}
+
+Chainon* chercher_age(Chainon* tete, int age) {
+    while (tete != NULL && tete->age != age) {
         tete = tete->suivant;
     }
-    return NULL;
+    return tete;
 }
 
-Vehicule* inserer_vehicule(Vehicule* tete, Ligne ligne) {
-    Vehicule* nouveau = creer_vehicule(ligne);
-    nouveau->suivant = tete;
-    return nouveau;
-}
-
-Victime* creer_victime(Ligne ligne) {
-    Victime* nouveau = malloc(sizeof(Victime));
-    if (nouveau == NULL) {
-        erreur("Memoire insuffisante");
-    }
-    nouveau->age = age_victime(ligne);
-    nouveau->genre = ligne.genre;
-    nouveau->gravite = ligne.gravite;
-    nouveau->type = ligne.type;
-    nouveau->suivant = NULL;
-    return nouveau;
-}
-
-Victime* inserer_victime(Victime* tete, Ligne ligne) {
-    Victime* nouveau = creer_victime(ligne);
-    nouveau->suivant = tete;
-    return nouveau;
-}
-
-void ajouter_victime(Accident* a, Ligne ligne) {
-    Vehicule* v = chercher_vehicule(a->vehicules, ligne.id_vehicule);
-
-    if (v == NULL) {
-        a->vehicules = inserer_vehicule(a->vehicules, ligne);
-        v = a->vehicules;
-    } else if (v->trajet <= 0 && ligne.trajet > 0) {
-        v->trajet = ligne.trajet;
-    }
-
-    v->personnes = inserer_victime(v->personnes, ligne);
-}
-
-void afficher_victime(Victime* p) {
-    if (p->age < 0) {
-        printf("Age inconnu\\n");
-    } else {
-        printf("Age : %d ans\\n", p->age);
-    }
-
-    if (p->genre == 1) {
-        printf("Homme\\n");
-    } else if (p->genre == 2) {
-        printf("Femme\\n");
-    } else {
-        printf("Genre inconnu\\n");
-    }
-
-    if (p->type == 1) {
-        printf("Conducteur\\n");
-    } else if (p->type == 2) {
-        printf("Passager\\n");
-    } else if (p->type == 3) {
-        printf("Pieton\\n");
-    } else {
-        printf("Type inconnu\\n");
-    }
-
-    if (p->gravite == 1) {
-        printf("Indemne\\n");
-    } else if (p->gravite == 2) {
-        printf("Mort\\n");
-    } else if (p->gravite == 3) {
-        printf("Blesse grave\\n");
-    } else if (p->gravite == 4) {
-        printf("Blesse leger\\n");
-    } else {
-        printf("Gravite inconnue\\n");
-    }
-    printf("\\n");
-}
-
-void afficher_vehicule(Vehicule* v) {
-    printf("Vehicule : %s\\n", v->identifiant);
-
-    if (v->trajet <= 0) {
-        printf("Trajet non renseigne\\n");
-    } else if (v->trajet == 1) {
-        printf("Domicile-travail\\n");
-    } else if (v->trajet == 2) {
-        printf("Domicile-ecole\\n");
-    } else if (v->trajet == 3) {
-        printf("Courses\\n");
-    } else if (v->trajet == 4) {
-        printf("Deplacement professionnel\\n");
-    } else if (v->trajet == 5) {
-        printf("Loisirs\\n");
-    } else {
-        printf("Autre trajet\\n");
-    }
-
-    Victime* p = v->personnes;
-    while (p != NULL) {
-        afficher_victime(p);
-        p = p->suivant;
-    }
-}
-
-void afficher(Accident* a) {
-    printf("Accident : %lld\\n", a->cle);
-    Vehicule* v = a->vehicules;
-    while (v != NULL) {
-        afficher_vehicule(v);
-        v = v->suivant;
-    }
-}
-
-void liberer_victimes(Victime* tete) {
+void liberer_age(Chainon* tete) {
     while (tete != NULL) {
-        Victime* suivant = tete->suivant;
+        Chainon* suivant = tete->suivant;
         free(tete);
         tete = suivant;
     }
 }
 
-void liberer_vehicules(Vehicule* tete) {
-    while (tete != NULL) {
-        liberer_victimes(tete->personnes);
-        Vehicule* suivant = tete->suivant;
-        free(tete);
-        tete = suivant;
+void compter_personne(Chainon* c, Ligne l) {
+    if (l.type == 1) {
+        if (l.genre == 1) {
+            c->conducteurs_hommes++;
+        } else if (l.genre == 2) {
+            c->conducteurs_femmes++;
+        } else {
+            c->conducteurs_inconnus++;
+        }
+    } else if (l.type == 2) {
+        if (l.genre == 1) {
+            c->passagers_hommes++;
+        } else if (l.genre == 2) {
+            c->passagers_femmes++;
+        } else {
+            c->passagers_inconnus++;
+        }
+    } else if (l.type == 3) {
+        if (l.genre == 1) {
+            c->pietons_hommes++;
+        } else if (l.genre == 2) {
+            c->pietons_femmes++;
+        } else {
+            c->pietons_inconnus++;
+        }
     }
 }
 
-void liberer(Accident* a) {
-    if (a == NULL) {
+int compter(Chainon* c, int type, int genre) {
+    int total = 0;
+
+    if (type == 0 || type == 1) {
+        if (genre == 0 || genre == 1) total += c->conducteurs_hommes;
+        if (genre == 0 || genre == 2) total += c->conducteurs_femmes;
+        if (genre == 0 || genre == 3) total += c->conducteurs_inconnus;
+    }
+
+    if (type == 0 || type == 2) {
+        if (genre == 0 || genre == 1) total += c->passagers_hommes;
+        if (genre == 0 || genre == 2) total += c->passagers_femmes;
+        if (genre == 0 || genre == 3) total += c->passagers_inconnus;
+    }
+
+    if (type == 0 || type == 3) {
+        if (genre == 0 || genre == 1) total += c->pietons_hommes;
+        if (genre == 0 || genre == 2) total += c->pietons_femmes;
+        if (genre == 0 || genre == 3) total += c->pietons_inconnus;
+    }
+
+    return total;
+}
+
+void afficher_barre(int nombre, int total) {
+    if (total == 0) {
         return;
     }
-    liberer(a->gauche);
-    liberer(a->droite);
-    liberer_vehicules(a->vehicules);
-    free(a);
+
+    double p = 100.0 * nombre / total;
+    printf("%.2f%% ", p);
+
+    for (int i = 0; i < (int)(p + 0.5); i++) {
+        printf("#");
+    }
+    printf(" | ");
 }
 
-void traitement_accident(FILE* fichier) {
-    Accident* racine = NULL;
+void traitement_age(FILE* fichier) {
+    Chainon* tete = NULL;
     Ligne ligne;
 
     while (lire_ligne(fichier, &ligne) == 1) {
-        long long cle = cle_accident(ligne.annee, ligne.collision);
-        racine = inserer(racine, cle);
-        Accident* a = rechercher(racine, cle);
-        ajouter_victime(a, ligne);
+        int age = age_victime(ligne);
+
+        if (age >= 0 && ligne.type >= 1 && ligne.type <= 3) {
+            tete = inserer_age(tete, age);
+            Chainon* c = chercher_age(tete, age);
+            compter_personne(c, ligne);
+        }
     }
 
-    int annee;
-    int collision;
+    int mode;
+    int type;
+    int genre;
 
-    while (demander("Annee (0 pour quitter) : ", &annee) == 1 && annee != 0) {
-        if (annee < 2005 || annee > 2024) {
-            printf("Annee invalide\\n");
+    while (demander("1: genres, 2: types, 0: quitter : ", &mode) == 1 && mode != 0) {
+        if (mode != 1 && mode != 2) {
+            printf("Choix invalide\\n");
             continue;
         }
 
-        if (demander("Identifiant accident : ", &collision) == 0) {
+        if (demander("0: tous, 1: conducteur, 2: passager, 3: pieton : ", &type) == 0) {
             break;
         }
 
-        if (collision < 0 || collision > 99999999) {
-            printf("Identifiant invalide\\n");
+        if (demander("0: tous, 1: homme, 2: femme, 3: inconnu : ", &genre) == 0) {
+            break;
+        }
+
+        if (type < 0 || type > 3 || genre < 0 || genre > 3) {
+            printf("Filtre invalide\\n");
             continue;
         }
 
-        long long cle = cle_accident(annee, collision);
-        Accident* a = rechercher(racine, cle);
+        int total = 0;
+        Chainon* c = tete;
 
-        if (a != NULL) {
-            afficher(a);
+        while (c != NULL) {
+            total += compter(c, type, genre);
+            c = c->suivant;
+        }
+
+        if (total == 0) {
+            printf("Aucune donnee\\n");
+            continue;
+        }
+
+        if (mode == 1) {
+            printf("Age | Hommes | Femmes | Inconnus\\n");
         } else {
-            printf("Accident introuvable\\n");
+            printf("Age | Conducteurs | Passagers | Pietons\\n");
+        }
+
+        c = tete;
+        while (c != NULL) {
+            if (compter(c, type, genre) > 0) {
+                printf("%d | ", c->age);
+
+                for (int i = 1; i <= 3; i++) {
+                    int n = 0;
+
+                    if (mode == 1 && (genre == 0 || genre == i)) {
+                        n = compter(c, type, i);
+                    }
+
+                    if (mode == 2 && (type == 0 || type == i)) {
+                        n = compter(c, i, genre);
+                    }
+
+                    afficher_barre(n, total);
+                }
+                printf("\\n");
+            }
+            c = c->suivant;
         }
     }
 
-    liberer(racine);
+    liberer_age(tete);
 }
