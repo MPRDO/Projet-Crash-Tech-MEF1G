@@ -1,19 +1,28 @@
-#include <stdio.h>
-#include <string.h>
+#include "lecture.h"
 #include "year.h"
+#include "age.h"
+#include "crash.h"
 
-int main(int argc, char *argv[]) {
-    YearStats tab[20] = {0};
+int main (int argc, char* argv[]) {
     if (argc != 3) {
-        printf("Utilisation : ./crashTech YEAR_DATA data.csv\n");
+        printf("Nombre d'arguments incorrect\\n");
         return 1;
     }
+
+    FILE* fichier = ouvrir(argv[2]);
+
     if (strcmp(argv[1], "YEAR_DATA") == 0) {
-        lireFichier(argv[2], tab);
-        menu(tab);
+        traitement_annee(fichier);
+    } else if (strcmp(argv[1], "AGE_DATA") == 0) {
+        traitement_age(fichier);
+    } else if (strcmp(argv[1], "CRASH_DATA") == 0) {
+        traitement_accident(fichier);
     } else {
-        printf("Mode non disponible dans ce prototype\n");
+        printf("Mode inconnu\\n");
+        fclose(fichier);
         return 1;
     }
+
+    fclose(fichier);
     return 0;
 }
