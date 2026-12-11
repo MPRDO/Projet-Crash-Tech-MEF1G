@@ -19,13 +19,13 @@ Il faut d’abord compiler avec la commande make
 Ensuite si vous choisissez :
 
 -year data
-Utilisez  : “  ./crashTech YEAR_DATA fichier.csv”
+Utilisez  : “  ./exe YEAR_DATA fichier.csv”
 
 -age data
-Utilisez :  “./crashTech AGE_DATA fichier.csv”
+Utilisez :  “./exe AGE_DATA fichier.csv”
 
 -crash data
-Utilisez : “./crashTech CRASH_DATA fichier.csv”
+Utilisez : “./exe CRASH_DATA fichier.csv”
 
 Avec fichier.csv etant le fichier dont vous voulez utiliser les données
 
