@@ -15,7 +15,7 @@ void compter_personne(Chainon* c, Ligne l);
 
 int compter(Chainon* c, int type, int genre);
 
-void afficher_barre(int nombre, int total);
+void afficher_barre(int nombre, int total, int sens);
 
 void traitement_age(FILE* fichier);
 

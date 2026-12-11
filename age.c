@@ -101,18 +101,43 @@ int compter(Chainon* c, int type, int genre) {
     return total;
 }
 
-void afficher_barre(int nombre, int total) {
+void afficher_barre(int nombre, int total, int sens) {
     if (total == 0) {
         return;
     }
 
     double p = 100.0 * nombre / total;
-    printf("%.2f%% ", p);
+    int n = (int)(p *10 + 0.5);
 
-    for (int i = 0; i < (int)(p + 0.5); i++) {
+    if (n > 40) {
+        n = 40;
+    }
+
+    if (sens == 1) {
+        printf("%.2f%% ", p);
+
+        for (int i = 0; i < 40 - n; i++) {
+            printf(" ");
+        }
+
+        printf("\033[34m");
+    } else {
+        printf("\033[35m");
+    }
+
+    for (int i = 0; i < n; i++) {
         printf("#");
     }
-    printf(" | ");
+
+    printf("\033[0m");
+
+    if (sens == 2) {
+        for (int i = 0; i < 40 - n; i++) {
+            printf(" ");
+        }
+
+        printf(" %.2f%%", p);
+    }
 }
 
 void traitement_age(FILE* fichier) {
@@ -135,7 +160,7 @@ void traitement_age(FILE* fichier) {
 
     while (demander("1: genres, 2: types, 0: quitter : ", &mode) == 1 && mode != 0) {
         if (mode != 1 && mode != 2) {
-            printf("Choix invalide\n");
+            printf("Choix invalide\\n");
             continue;
         }
 
@@ -148,7 +173,7 @@ void traitement_age(FILE* fichier) {
         }
 
         if (type < 0 || type > 3 || genre < 0 || genre > 3) {
-            printf("Filtre invalide\n");
+            printf("Filtre invalide\\n");
             continue;
         }
 
@@ -161,39 +186,71 @@ void traitement_age(FILE* fichier) {
         }
 
         if (total == 0) {
-            printf("Aucune donnee\n");
+            printf("Aucune donnee\\n");
             continue;
         }
 
         if (mode == 1) {
-            printf("Age | Hommes | Femmes | Inconnus\n");
+            printf("Hommes                                         | Age | Femmes                                         | Inconnus\n");
         } else {
-            printf("Age | Conducteurs | Passagers | Pietons\n");
+            printf("Conducteurs                                    | Age | Passagers                                      | Pietons\n");
         }
 
         c = tete;
+
         while (c != NULL) {
             if (compter(c, type, genre) > 0) {
+                int n1 = 0;
+                int n2 = 0;
+                int n3 = 0;
+
+                if (mode == 1) {
+                    if (genre == 0 || genre == 1) {
+                        n1 = compter(c, type, 1);
+                    }
+
+                    if (genre == 0 || genre == 2) {
+                        n2 = compter(c, type, 2);
+                    }
+
+                    if (genre == 0 || genre == 3) {
+                        n3 = compter(c, type, 3);
+                    }
+                } else {
+                    if (type == 0 || type == 1) {
+                        n1 = compter(c, 1, genre);
+                    }
+
+                    if (type == 0 || type == 2) {
+                        n2 = compter(c, 2, genre);
+                    }
+
+                    if (type == 0 || type == 3) {
+                        n3 = compter(c, 3, genre);
+                    }
+                }
+
+                afficher_barre(n1, total, 1);
+
+                printf(" | ");
+
+                if (c->age < 10) {
+                    printf("  ");
+                } else if (c->age < 100) {
+                    printf(" ");
+                }
+
                 printf("%d | ", c->age);
 
-                for (int i = 1; i <= 3; i++) {
-                    int n = 0;
+                afficher_barre(n2, total, 2);
 
-                    if (mode == 1 && (genre == 0 || genre == i)) {
-                        n = compter(c, type, i);
-                    }
-
-                    if (mode == 2 && (type == 0 || type == i)) {
-                        n = compter(c, i, genre);
-                    }
-
-                    afficher_barre(n, total);
-                }
-                printf("\n");
+                printf(" | \033[33m%.2f%%\033[0m\n",
+                       100.0 * n3 / total);
             }
+
             c = c->suivant;
         }
     }
 
     liberer_age(tete);
-}
+} 
