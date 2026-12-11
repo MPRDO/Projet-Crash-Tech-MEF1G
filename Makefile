@@ -1,12 +1,23 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -std=c11
+all : crashTech
 
-crashTech: main.o year.o
-	$(CC) $(CFLAGS) -o crashTech main.o year.o
+main.o : main.c structures.h lecture.h year.h age.h crash.h
+	gcc -o main.o -c main.c
 
-main.o: main.c year.h
-year.o: year.c year.h
+lecture.o : lecture.c lecture.h structures.h
+	gcc -o lecture.o -c lecture.c
 
-.PHONY: clean
-clean:
-	rm -f main.o year.o crashTech
+year.o : year.c year.h lecture.h crash.h structures.h
+	gcc -o year.o -c year.c
+
+age.o : age.c age.h lecture.h structures.h
+	gcc -o age.o -c age.c
+
+crash.o : crash.c crash.h lecture.h structures.h
+	gcc -o crash.o -c crash.c
+
+crashTech : main.o lecture.o year.o age.o crash.o
+	gcc *.o -o crashTech
+
+clean :
+	rm -f crashTech
+	rm -f *.o
