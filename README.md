@@ -2,6 +2,7 @@
 
 notre projet est un outil d’analyses de données de differents accidents, s’etant deroulés entre 2005 et 2024,
 il etudie differentes statistiques, selon plusieurs parametre, notamment l’age, le nombre de victimes et plusieurs autres qui seront detaillées dans le programme
+
 ----Fonctionnement du code :
  notre code va trier ces données d’accidents et permettre a l’utilisateur de choisir parmis 3 modes detaillés si dessous :
 
