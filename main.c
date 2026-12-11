@@ -5,7 +5,7 @@
 
 int main (int argc, char* argv[]) {
     if (argc != 3) {
-        printf("Nombre d'arguments incorrect\\n");
+        printf("Nombre d'arguments incorrect\n");
         return 1;
     }
 
@@ -18,7 +18,7 @@ int main (int argc, char* argv[]) {
     } else if (strcmp(argv[1], "CRASH_DATA") == 0) {
         traitement_accident(fichier);
     } else {
-        printf("Mode inconnu\\n");
+        printf("Mode inconnu\n");
         fclose(fichier);
         return 1;
     }
