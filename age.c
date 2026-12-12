@@ -1,6 +1,7 @@
 #include "age.h"
 #include "lecture.h"
 
+// Alloue et initialise un maillon correspondant à un âge.
 Chainon* creer_age(int age) {
     Chainon* nouveau = malloc(sizeof(Chainon));
     if (nouveau == NULL) {
@@ -21,6 +22,7 @@ Chainon* creer_age(int age) {
     return nouveau;
 }
 
+// Insère un âge dans la liste en conservant l’ordre croissant. Si cet âge existe déjà, aucun nouveau maillon n’est créé.
 Chainon* inserer_age(Chainon* tete, int age) {
     if (tete == NULL || age < tete->age) {
         Chainon* nouveau = creer_age(age);
@@ -34,6 +36,7 @@ Chainon* inserer_age(Chainon* tete, int age) {
     return tete;
 }
 
+// Parcourt la liste jusqu’à trouver le maillon portant l’âge demandé. Renvoie NULL si cet âge n’est pas présent.
 Chainon* chercher_age(Chainon* tete, int age) {
     while (tete != NULL && tete->age != age) {
         tete = tete->suivant;
@@ -41,6 +44,7 @@ Chainon* chercher_age(Chainon* tete, int age) {
     return tete;
 }
 
+// Libère successivement tous les maillons de la liste des âges.
 void liberer_age(Chainon* tete) {
     while (tete != NULL) {
         Chainon* suivant = tete->suivant;
@@ -49,6 +53,7 @@ void liberer_age(Chainon* tete) {
     }
 }
 
+// Met à jour le compteur associé au type d’usager et au genre de la victime à partir des informations de la ligne CSV.
 void compter_personne(Chainon* c, Ligne l) {
     if (l.type == 1) {
         if (l.genre == 1) {
@@ -77,6 +82,7 @@ void compter_personne(Chainon* c, Ligne l) {
     }
 }
 
+// Calcule le nombre de personnes de ce maillon en appliquant les filtres. 0 signifie « tous » pour le type ou le genre.
 int compter(Chainon* c, int type, int genre) {
     int total = 0;
 
@@ -101,6 +107,7 @@ int compter(Chainon* c, int type, int genre) {
     return total;
 }
 
+//Affiche une barre dont la longueur dépend du pourcentage correspondant. Le paramètre sens permet d'afficher le pourcentage à gauche ou à droite.
 void afficher_barre(int nombre, int total, int sens) {
     if (total == 0) {
         return;
@@ -140,6 +147,8 @@ void afficher_barre(int nombre, int total, int sens) {
     }
 }
 
+// Lit le CSV pour regrouper les victimes selon leur âge et construire les statistiques associées.
+// Ignore les âges invalides et les types d'usagers non pris en compte, puis propose un menu permettant de consulter les résultats avec des filtres par type d'usager et par genre.
 void traitement_age(FILE* fichier) {
     Chainon* tete = NULL;
     Ligne ligne;
