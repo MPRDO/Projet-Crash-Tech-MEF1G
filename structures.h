@@ -1,3 +1,4 @@
+// Structures partagées entre les différents modules du programme.
 #ifndef STRUCTURES_H
 #define STRUCTURES_H
 
@@ -5,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Données extraites d'une ligne du CSV. Une ligne correspond à une victime.
 typedef struct {
     int annee;
     int collision;
@@ -17,6 +19,7 @@ typedef struct {
     int trajet;
 } Ligne;
 
+// Compteurs utilisés pour les statistiques annuelles: accidents distincts et victimes classées par gravité.
 typedef struct {
     int accidents;
     int indemnes;
@@ -25,6 +28,7 @@ typedef struct {
     int blesses_legers;
 } StatAnnee;
 
+// Liste du mode AGE_DATA : un maillon par âge, avec les compteurs détaillés par type d’usager et genre.
 typedef struct Chainon {
     int age;
 
@@ -43,6 +47,7 @@ typedef struct Chainon {
     struct Chainon* suivant;
 } Chainon;
 
+// Une victime est rattachée à un véhicule dans le mode CRASH_DATA.
 typedef struct Victime {
     int age;
     int genre;
@@ -52,6 +57,7 @@ typedef struct Victime {
     struct Victime* suivant;
 } Victime;
 
+// Un véhicule contient les victimes qui lui sont associées.
 typedef struct Vehicule {
     char identifiant[32];
     int trajet;
@@ -61,6 +67,7 @@ typedef struct Vehicule {
     struct Vehicule* suivant;
 } Vehicule;
 
+// Nœud de l'AVL : la clé identifie l'accident et la liste contient ses véhicules.
 typedef struct Accident {
     long long cle;
     int hauteur;
