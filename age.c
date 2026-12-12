@@ -107,13 +107,14 @@ int compter(Chainon* c, int type, int genre) {
     return total;
 }
 
-//Affiche une barre dont la longueur dépend du pourcentage correspondant. Le paramètre sens permet d'afficher le pourcentage à gauche ou à droite.
+// Affiche une barre proportionnelle à l'effectif maximal. Le sens permet de choisir le côté de la pyramide.
 void afficher_barre(int nombre, int total, int sens, int maximum) {
     if (total == 0) {
         return;
     }
 
     float p = 100.0 * nombre / total;
+// Calcule le nombre de hashtags sur une largeur maximale de 40.
     int n = (int)(40.0 * nombre / maximum + 0.5);
 
     if (n > 40) {
@@ -149,6 +150,7 @@ void afficher_barre(int nombre, int total, int sens, int maximum) {
 
 // Lit le CSV pour regrouper les victimes selon leur âge et construire les statistiques associées.
 // Ignore les âges invalides et les types d'usagers non pris en compte, puis propose un menu permettant de consulter les résultats avec des filtres par type d'usager et par genre.
+// Calcule l'effectif total et recherche l'effectif maximal selon les filtres choisis par l'utilisateur.
 void traitement_age(FILE* fichier) {
     Chainon* tete = NULL;
     Ligne ligne;
@@ -257,8 +259,10 @@ void traitement_age(FILE* fichier) {
                         n3 = compter(c, 3, genre);
                     }
                 }
-
+    // Affiche la première catégorie à gauche de l'âge.
                 afficher_barre(n1, total, 1, maximum);
+    
+    
 
                 printf(" | ");
 
@@ -269,7 +273,7 @@ void traitement_age(FILE* fichier) {
                 }
 
                 printf("%d | ", c->age);
-
+// Affiche la deuxième catégorie à droite de l'âge.
                 afficher_barre(n2, total, 2, maximum);
 
                 printf(" | \033[33m%.2f%%\033[0m\n",
