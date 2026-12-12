@@ -1,3 +1,5 @@
+// Prototypes des fonctions communes de lecture du CSV et de saisie utilisateur.
+
 #ifndef LECTURE_H
 #define LECTURE_H
 
