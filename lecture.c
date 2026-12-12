@@ -1,20 +1,20 @@
 #include "lecture.h"
-
+//fonction d'erreur
 void erreur(char* message) {
     printf("Erreur : %s\n", message);
     exit(1);
 }
 
 FILE* ouvrir(char* nom) {
-
+//ouvrir le fichier
     FILE* fichier = fopen(nom, "r");
     char entete[512];
-
+//fichier impossible a ouvrir
     if (fichier == NULL) {
         erreur("Fichier inaccessible");
     }
 
-    // Passer la premiere ligne du CSV
+    // sauter la premiere ligne du fichier et verif si il est vide
     if (fgets(entete, 512, fichier) == NULL) {
         erreur("Fichier vide");
     }
@@ -25,7 +25,7 @@ FILE* ouvrir(char* nom) {
 int lire_ligne(FILE* fichier, Ligne* ligne) {
 
     char texte[512];
-
+//on verifie si c'est la fin ou erreur
     if (fgets(texte, 512, fichier) == NULL) {
 
         if (ferror(fichier)) {
@@ -34,7 +34,7 @@ int lire_ligne(FILE* fichier, Ligne* ligne) {
 
         return 0;
     }
-
+//recuperer valeurs ligne
     int n = sscanf(texte,
         "%d;%d;%31[^;];%d;%d;%d;%d;%d;%d",
         &ligne->annee,
@@ -47,7 +47,7 @@ int lire_ligne(FILE* fichier, Ligne* ligne) {
         &ligne->naissance,
         &ligne->trajet
     );
-
+// verifier que ligne bien reucpere et valide
     if (n != 9) {
         erreur("Ligne CSV incorrecte");
     }
@@ -64,21 +64,21 @@ int lire_ligne(FILE* fichier, Ligne* ligne) {
 }
 
 int age_victime(Ligne ligne) {
-
+// annee naissance coherente
     if (ligne.naissance <= 0 ||
         ligne.naissance > ligne.annee) {
 
         return -1;
     }
-
+//calcul age
     return ligne.annee - ligne.naissance;
 }
 
 long long cle_accident(int annee, int collision) {
-
+//calcul formule id accident
     return annee * 100000000LL + collision;
 }
-
+// verification année est entier
 int demander(char* message, int* valeur) {
 
     printf("%s", message);
