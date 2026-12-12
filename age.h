@@ -1,3 +1,5 @@
+// Prototypes des fonctions utilisées pour construire la liste et afficher les statistiques par âge.
+
 #ifndef AGE_H
 #define AGE_H
 
