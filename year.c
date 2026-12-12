@@ -2,6 +2,7 @@
 #include "lecture.h"
 #include "crash.h"
 
+// Calcule les statistiques de 2005 à 2024. Un AVL temporaire mémorise les clés déjà rencontrées afin de ne compter chaque accident qu’une fois, même si plusieurs victimes occupent plusieurs lignes du CSV. Les gravités sont elles comptées ligne par ligne, donc par victime.
 void traitement_annee(FILE* fichier) {
 
     StatAnnee stats[20] = {0};
