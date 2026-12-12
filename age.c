@@ -258,7 +258,7 @@ void traitement_age(FILE* fichier) {
                     }
                 }
 
-                afficher_barre(n1, total, 1);
+                afficher_barre(n1, total, 1, maximum);
 
                 printf(" | ");
 
@@ -270,7 +270,7 @@ void traitement_age(FILE* fichier) {
 
                 printf("%d | ", c->age);
 
-                afficher_barre(n2, total, 2);
+                afficher_barre(n2, total, 2, maximum);
 
                 printf(" | \033[33m%.2f%%\033[0m\n",
                        100.0 * n3 / total);
