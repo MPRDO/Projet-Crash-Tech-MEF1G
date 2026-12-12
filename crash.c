@@ -4,11 +4,11 @@
 Accident* creer_accident(long long cle) {
 
     Accident* nouveau = malloc(sizeof(Accident));
-
+// verif du malloc
     if (nouveau == NULL) {
         erreur("Memoire insuffisante");
     }
-
+//initialisation des valeurs
     nouveau->cle = cle;
     nouveau->hauteur = 1;
 
@@ -20,7 +20,7 @@ Accident* creer_accident(long long cle) {
 }
 
 int hauteur(Accident* a) {
-
+//si l'abre est vide
     if (a == NULL) {
         return 0;
     }
@@ -29,10 +29,10 @@ int hauteur(Accident* a) {
 }
 
 void actualiser(Accident* a) {
-
+//recuperer la hauteur des sous arbres
     int g = hauteur(a->gauche);
     int d = hauteur(a->droite);
-
+// prendre la plus grande et ajouter 1
     if (g > d) {
         a->hauteur = g + 1;
     }
@@ -44,10 +44,10 @@ void actualiser(Accident* a) {
 Accident* rotation_gauche(Accident* a) {
 
     Accident* b = a->droite;
-
+//modifier liens noeuds
     a->droite = b->gauche;
     b->gauche = a;
-
+//actualiser hauteurs
     actualiser(a);
     actualiser(b);
 
@@ -57,10 +57,10 @@ Accident* rotation_gauche(Accident* a) {
 Accident* rotation_droite(Accident* a) {
 
     Accident* b = a->gauche;
-
+//modifier liens noeud
     a->gauche = b->droite;
     b->droite = a;
-
+//actualiser hauteurs
     actualiser(a);
     actualiser(b);
 
@@ -68,31 +68,33 @@ Accident* rotation_droite(Accident* a) {
 }
 
 Accident* double_rotation_gauche(Accident* a) {
-
+//rotation droite fils droit
     a->droite = rotation_droite(a->droite);
-
+//rotation gauche noeud
     return rotation_gauche(a);
 }
 
 Accident* double_rotation_droite(Accident* a) {
-
+//rotation gauche fils gauche
     a->gauche = rotation_gauche(a->gauche);
-
+//rotation droite du noeud
     return rotation_droite(a);
 }
 
 Accident *equilibrer(Accident *a) {
     actualiser(a);
+    //calcul equilibrage
     int e = hauteur(a->droite)-hauteur(a->gauche);
-
+//desequilibre a droite
     if (e > 1) {
         if (hauteur(a->droite->gauche) > hauteur(a->droite->droite))
             return double_rotation_gauche(a);
 
         return rotation_gauche(a);
     }
-
+//desequilibre a gauche
     if (e < -1) {
+        //
         if (hauteur(a->gauche->droite) > hauteur(a->gauche->gauche))
             return double_rotation_droite(a);
 
