@@ -108,13 +108,13 @@ int compter(Chainon* c, int type, int genre) {
 }
 
 //Affiche une barre dont la longueur dépend du pourcentage correspondant. Le paramètre sens permet d'afficher le pourcentage à gauche ou à droite.
-void afficher_barre(int nombre, int total, int sens) {
+void afficher_barre(int nombre, int total, int sens, int maximum) {
     if (total == 0) {
         return;
     }
 
     float p = 100.0 * nombre / total;
-    int n = (int)(p *10 + 0.5);
+    int n = (int)(40.0 * nombre / maximum + 0.5);
 
     if (n > 40) {
         n = 40;
@@ -187,12 +187,31 @@ void traitement_age(FILE* fichier) {
         }
 
         int total = 0;
+        int maximum = 0;
         Chainon* c = tete;
-
+        
         while (c != NULL) {
             total += compter(c, type, genre);
-            c = c->suivant;
+
+            for (int i = 1; i <= 3; i++) {
+
+                int n = 0;
+
+        if (mode == 1 && (genre == 0 || genre == i)) {
+            n = compter(c, type, i);
         }
+
+        if (mode == 2 && (type == 0 || type == i)) {
+            n = compter(c, i, genre);
+        }
+
+        if (n > maximum) {
+            maximum = n;
+        }
+    }
+
+    c = c->suivant;
+}
 
         if (total == 0) {
             printf("Aucune donnee\n");
