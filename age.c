@@ -113,7 +113,7 @@ void afficher_barre(int nombre, int total, int sens) {
         return;
     }
 
-    double p = 100.0 * nombre / total;
+    float p = 100.0 * nombre / total;
     int n = (int)(p *10 + 0.5);
 
     if (n > 40) {
